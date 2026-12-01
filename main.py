@@ -1,24 +1,26 @@
-"""One-Star Reviews of Planet Earth — entry writer.
-
-Writes a single one-star review line for Planet Earth to
-/output/entry.txt, with no trailing newline. Deterministic,
-no network access, no dynamic code execution.
-"""
-
 import os
 
-REVIEW = (
-    "One star. Rented a planet with a beach, got sand in my sandwich, "
-    "crabs stealing my fries, and the tide casually eating my only towel."
-)
+def build_review():
+    opener = "One star. Rented a planet with a beach, "
+    sand = "got sand in my sandwich, "
+    crabs = "crabs stealing my fries, "
+    tide = "and the tide casually eating my only towel."
+    return opener + sand + crabs + tide
 
 
-def main() -> None:
-    output_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "entry.txt")
-    with open(output_path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(REVIEW)
+def validate(text):
+    if not 1 <= len(text) <= 159:
+        raise ValueError("review length out of range: %d" % len(text))
+    return text
+
+
+def main():
+    review = validate(build_review())
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(review)
 
 
 if __name__ == "__main__":
